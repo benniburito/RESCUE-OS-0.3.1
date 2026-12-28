@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d151c"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RESCUE OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>RESCUE OS</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{color-scheme:dark;--bg:#0d151c;--panel:#17232d;--line:#344653;--txt:#edf3f6;--muted:#a9bac5;--amber:#e2a52c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+header{padding:calc(12px + env(safe-area-inset-top)) 15px 12px;background:#091117;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:850}.brand span{color:var(--amber)}.tag{font-size:10px;background:#332713;color:#ffd47c;padding:5px 8px;border-radius:20px}
+nav{display:flex;overflow-x:auto;background:#111c24;border-bottom:1px solid var(--line);padding:6px;position:sticky;top:0;z-index:5}
+nav button,.btn{border:1px solid #435766;background:#263744;color:var(--txt);padding:10px 12px;border-radius:9px;font-weight:650;white-space:nowrap}
+nav button{border:0;background:transparent}nav button.active{background:#2b3d49;border-left:3px solid var(--amber)}
+main{padding:14px;max-width:900px;margin:auto}.view{display:none}.view.active{display:block}
+h1{font-size:23px;margin:3px 0 5px}h2{font-size:17px;margin:0 0 12px}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.45}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{font-size:23px;font-weight:800;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn.primary{background:var(--amber);color:#161108;border-color:var(--amber)}
+#map{height:55vh;min-height:330px;border-radius:10px;z-index:1}
+input,textarea{width:100%;background:#0e171e;border:1px solid #435866;color:var(--txt);padding:12px;border-radius:8px;font:inherit;margin:7px 0 12px}
+textarea{min-height:130px}#sketch{width:100%;height:280px;background:#f4f4f0;border-radius:8px;touch-action:none}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#17232d;color:#eef4f7}
+footer{text-align:center;padding:12px 14px calc(20px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted)}
+</style></head>
+<body>
+<header><div><div class="brand"><span>RESCUE</span> OS</div><div class="hint">Mobiler Prototyp · Sankt Augustin</div></div><span class="tag">TESTVERSION</span></header>
+<nav>
+<button class="active" data-page="home">Übersicht</button><button data-page="map">Karte</button><button data-page="notes">Notizen</button><button data-page="sketch">Skizze</button><button data-page="network">Netzwerk</button>
+</nav>
+<main>
+<section id="home" class="view active"><h1>Willkommen</h1><p class="muted">RESCUE OS – mobile Testoberfläche</p>
+<div class="grid"><div class="card"><div class="muted">Systemstatus</div><div class="metric">Bereit</div></div><div class="card"><div class="muted">Gebiet</div><div class="metric">Sankt Augustin</div></div></div>
+<div class="panel"><h2>Schnellzugriff</h2><div class="actions"><button class="btn primary" data-open="map">Karte öffnen</button><button class="btn" data-open="notes">Notiz erfassen</button><button class="btn" data-open="sketch">Skizze starten</button></div><p class="hint">Testsoftware – nicht für reale Einsatzentscheidungen verwenden.</p></div></section>
+<section id="map" class="view"><h1>Karte – Sankt Augustin</h1><div class="actions"><button class="btn primary" id="center">Zentrieren</button><button class="btn" id="gps">Mein Standort</button><button class="btn" id="marker">Demo-Einsatzpunkt</button></div><div id="leafletmap" style="height:55vh;min-height:330px;border-radius:10px"></div><p class="hint">OpenStreetMap-Karte; Internet erforderlich. Demo-Marker ist frei gewählt, kein echter Einsatzort.</p></section>
+<section id="notes" class="view"><h1>Einsatznotizen</h1><div class="panel"><label>Überschrift<input id="title" placeholder="z. B. Erkundung Nordseite"></label><label>Notiz<textarea id="body" placeholder="Beobachtungen und Maßnahmen …"></textarea></label><button class="btn primary" id="save">Lokal speichern</button><p class="hint" id="saveStatus">Einträge bleiben in diesem Browser auf dem Gerät.</p></div><div class="panel"><h2>Gespeicherte Notizen</h2><div id="entries" class="hint">Noch keine Einträge.</div></div></section>
+<section id="sketch" class="view"><h1>Lageskizze</h1><div class="panel"><canvas id="canvas"></canvas><div class="actions"><button class="btn" id="clear">Skizze löschen</button></div><p class="hint">Mit dem Finger zeichnen. Die Skizze bleibt während dieser Sitzung sichtbar.</p></div></section>
+<section id="network" class="view"><h1>Netzwerk</h1><div class="panel"><h2>Browser-Verbindung</h2><p id="online">Wird geprüft …</p><p class="hint">Die drei LAN-Anschlüsse werden erst auf dem Raspberry Pi mit konfigurierter Hardware angezeigt. Diese Demo verändert keine Netzwerkeinstellungen.</p></div></section>
+</main><footer>RESCUE OS · Prototyp · Keine BOS-Zulassung</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const pages=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('nav button')];let mapObj,ready=false,incident;
+function go(id){pages.forEach(x=>x.classList.toggle('active',x.id===id));tabs.forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='map'){if(!ready)initMap();setTimeout(()=>mapObj.invalidateSize(),120)}}
+tabs.forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open));
+const center=[50.7753,7.1861];
+function initMap(){mapObj=L.map('leafletmap').setView(center,13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap-Mitwirkende'}).addTo(mapObj);L.marker(center).addTo(mapObj).bindPopup('Sankt Augustin – RESCUE OS Testkarte').openPopup();ready=true}
+document.getElementById('center').onclick=()=>mapObj.setView(center,13);
+document.getElementById('marker').onclick=()=>{if(incident)mapObj.removeLayer(incident);incident=L.marker([50.7788,7.1748]).addTo(mapObj).bindPopup('Demo-Einsatzpunkt – frei gewählt, kein realer Einsatz').openPopup();mapObj.setView([50.7788,7.1748],15)};
+document.getElementById('gps').onclick=()=>{if(!navigator.geolocation){alert('Standortfunktion nicht verfügbar');return}navigator.geolocation.getCurrentPosition(p=>{let ll=[p.coords.latitude,p.coords.longitude];L.circleMarker(ll,{radius:8}).addTo(mapObj).bindPopup('Gerätestandort').openPopup();mapObj.setView(ll,15)},()=>alert('Standortzugriff nicht erlaubt oder nicht verfügbar'))};
+const key='rescue_pwa_notes';function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+function render(){let arr=read(),el=document.getElementById('entries');el.innerHTML='';if(!arr.length){el.textContent='Noch keine Einträge.';return}arr.slice().reverse().forEach(n=>{let d=document.createElement('p');d.style.whiteSpace='pre-wrap';d.textContent=n.date+' – '+n.title+'\n'+n.body;el.append(d)})}
+document.getElementById('save').onclick=()=>{let t=document.getElementById('title').value.trim(),b=document.getElementById('body').value.trim();if(!t&&!b){document.getElementById('saveStatus').textContent='Bitte erst Text eingeben.';return}let a=read();a.push({title:t,body:b,date:new Date().toLocaleString('de-DE')});localStorage.setItem(key,JSON.stringify(a));document.getElementById('title').value='';document.getElementById('body').value='';document.getElementById('saveStatus').textContent='Gespeichert.';render()};render();
+document.getElementById('online').textContent=navigator.onLine?'Online':'Offline';
+const c=document.getElementById('canvas'),ctx=c.getContext('2d');function resize(){let r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=280*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#17232d'}resize();let drawing=false;function xy(e){let r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...xy(e))};c.onpointermove=e=>{if(drawing){ctx.lineTo(...xy(e));ctx.stroke()}};['pointerup','pointercancel'].forEach(x=>c.addEventListener(x,()=>drawing=false));document.getElementById('clear').onclick=()=>ctx.clearRect(0,0,c.width,c.height);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

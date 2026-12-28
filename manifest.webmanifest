@@ -1,10 +1,10 @@
 {
-  "name": "RESCUE OS 0.3",
+  "name": "RESCUE OS 3.1",
   "short_name": "RESCUE OS",
-  "start_url": "./",
+  "start_url": "./?v=31",
   "display": "standalone",
-  "background_color": "#0c151d",
-  "theme_color": "#0c151d",
+  "background_color": "#0b141c",
+  "theme_color": "#0b141c",
   "icons": [
     {
       "src": "icon-192.png",

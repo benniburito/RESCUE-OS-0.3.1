@@ -1,116 +1,78 @@
 <!doctype html>
-<html lang="de">
-<head>
+<html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c151d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RESCUE OS">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<title>RESCUE OS 0.3</title>
+<meta name="theme-color" content="#0b141c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RESCUE OS">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>RESCUE OS 3.1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
-:root{color-scheme:dark;--bg:#0c151d;--panel:#172630;--line:#344955;--txt:#edf4f7;--muted:#a9bac5;--amber:#e3a72d;--green:#61c795}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-header{padding:calc(11px + env(safe-area-inset-top)) 14px 11px;background:#081118;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:20px;font-weight:850;letter-spacing:.5px}.brand span{color:var(--amber)}.sub,.muted,.hint{color:var(--muted)}.sub{font-size:11px}.tag{background:#332713;color:#ffda8b;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}
-nav{display:flex;overflow-x:auto;background:#111e27;border-bottom:1px solid var(--line);padding:5px;position:sticky;top:0;z-index:20}nav button{white-space:nowrap;border:0;background:transparent;color:var(--txt);padding:10px 12px;border-radius:8px;font-weight:650}nav button.active{background:#2b3d49;border-left:3px solid var(--amber)}
-main{max-width:1000px;margin:auto;padding:13px}.view{display:none}.view.active{display:block}h1{font-size:22px;margin:2px 0 5px}h2{font-size:17px;margin:0 0 12px}
-.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:11px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{margin:0}.big{font-size:23px;font-weight:800;margin-top:6px}.hint{font-size:12px;line-height:1.5}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-button,.btn{background:#293c48;color:var(--txt);border:1px solid #4a606d;border-radius:8px;padding:9px 11px;font-weight:650;font-size:14px}button.primary{background:var(--amber);color:#171208;border-color:var(--amber)}button.selected{outline:2px solid var(--amber)}
-input,textarea,select{width:100%;background:#0d1820;color:var(--txt);border:1px solid #465d69;border-radius:8px;padding:11px;font:inherit;margin:6px 0 10px}textarea{min-height:90px}
-#map{height:52vh;min-height:330px;border-radius:9px;z-index:1;touch-action:pan-x pan-y}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#172630;color:#edf4f7}
-#weatherResult{min-height:100px}.weathergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.weathergrid .tile{padding:11px}.weathergrid .big{font-size:21px}
-#chatlog{height:260px;overflow:auto;background:#0d1820;border:1px solid var(--line);border-radius:8px;padding:10px}.msg{padding:8px 10px;background:#203541;border-radius:9px;margin:7px 0;max-width:90%;overflow-wrap:anywhere}.msg small{display:block;color:#b5c5ce;font-size:10px;margin-bottom:3px}
+:root{color-scheme:dark;--bg:#0b141c;--panel:#172630;--line:#354b58;--txt:#eef4f7;--muted:#a9bac5;--amber:#e4ad38;--green:#62c995}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+#app{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{height:49px;flex:0 0 49px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#091119;border-bottom:1px solid #293d49;z-index:5}
+.brand{font-weight:900;letter-spacing:.7px;font-size:17px}.brand b{color:var(--amber)}.status{font-size:10px;color:#b9c9d1;display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+main{flex:1;min-height:0;overflow:auto;padding:13px 13px calc(88px + env(safe-area-inset-bottom));}.view{display:none}.view.active{display:block}.view.mapview{height:100%;padding:0;overflow:hidden;position:relative}
+h1{font-size:22px;margin:2px 0 5px}h2{font-size:17px;margin:0 0 10px}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.45}
+.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{margin:0}.big{font-size:22px;font-weight:800;margin-top:5px}
+button{background:#293c48;color:var(--txt);border:1px solid #4a606d;border-radius:9px;padding:10px 12px;font-weight:650;font-size:14px}button.primary{background:var(--amber);color:#171208;border-color:var(--amber)}button.selected{outline:2px solid var(--amber)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}input,textarea,select{width:100%;background:#0d1820;color:var(--txt);border:1px solid #465d69;border-radius:8px;padding:11px;font:inherit;margin:6px 0 10px}textarea{min-height:85px}
+#map{height:100%;width:100%;background:#20323d;z-index:1}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#172630;color:#edf4f7}
+.map-overlay{position:absolute;z-index:500;left:10px;right:10px;top:10px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start}.map-chip{pointer-events:auto;background:#0b141cdd;border:1px solid #61717b;border-radius:10px;padding:8px 10px;font-size:11px;backdrop-filter:blur(8px)}.map-tools{position:absolute;z-index:500;top:58px;right:10px;display:flex;flex-direction:column;gap:6px}.map-tools button{padding:9px;background:#0b141ce8}
+.bottom-dock{position:fixed;z-index:900;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;pointer-events:none}.menu-button{pointer-events:auto;width:58px;height:58px;border-radius:50%;background:var(--amber);color:#17202a;border:2px solid #ffe0a0;box-shadow:0 5px 22px #0009;display:grid;place-items:center;font-size:25px;padding:0}
+.sheet-backdrop{display:none;position:fixed;inset:0;background:#0009;z-index:1000}.sheet-backdrop.open{display:block}.sheet{position:absolute;bottom:0;left:0;right:0;background:#101d26;border:1px solid #49606d;border-radius:20px 20px 0 0;padding:12px 15px calc(18px + env(safe-area-inset-bottom));max-height:78dvh;overflow:auto;box-shadow:0 -12px 35px #0008}.grab{width:42px;height:4px;background:#71818a;border-radius:8px;margin:0 auto 13px}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.menu-item{background:#1d303b;border:1px solid #3a505d;border-radius:12px;padding:14px 5px;text-align:center;min-height:76px}.menu-item .ico{font-size:22px;display:block;margin-bottom:6px}.menu-item span:last-child{font-size:12px;font-weight:700}
+.weathergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.weathergrid .tile{padding:11px}.weathergrid .big{font-size:20px}
+#chatlog{height:250px;overflow:auto;background:#0d1820;border:1px solid var(--line);border-radius:8px;padding:10px}.msg{padding:8px 10px;background:#203541;border-radius:9px;margin:7px 0;max-width:90%;overflow-wrap:anywhere}.msg small{display:block;color:#b5c5ce;font-size:10px;margin-bottom:3px}
 #sketch{width:100%;height:230px;background:#f4f4f0;border-radius:8px;touch-action:none}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 14px calc(22px + env(safe-area-inset-bottom))}
-@media(max-width:420px){main{padding:10px}.grid{grid-template-columns:1fr 1fr}#map{height:50vh}}
+footer{color:var(--muted);font-size:10px;text-align:center;padding:10px}
+@media(min-width:700px){main{max-width:1100px;width:100%;margin:auto}.view.mapview{max-width:none}.menu-grid{grid-template-columns:repeat(4,1fr)}}
 </style></head>
-<body>
-<header><div><div class="brand"><span>RESCUE</span> OS <small style="font-size:11px;color:#a9bac5">0.3</small></div><div class="sub">Mobiles Rescue-Cyberdeck · Testversion</div></div><span class="tag">PROTOTYP</span></header>
-<nav>
-<button class="active" data-page="home">Übersicht</button><button data-page="mapview">Karte</button><button data-page="weather">Wetter</button><button data-page="chat">Team-Chat</button><button data-page="journal">Tagebuch</button><button data-page="sketchview">Skizze</button><button data-page="network">Netzwerk</button>
-</nav>
-<main>
-<section id="home" class="view active">
-<h1>RESCUE OS 0.3</h1><p class="muted">Einsatzinformationen · Karte · Wetter · Zusammenarbeit</p>
-<div class="grid">
-<div class="tile"><div class="muted">Testgebiet</div><div class="big">Sankt Augustin</div><div class="hint">OpenStreetMap</div></div>
-<div class="tile"><div class="muted">Verbindung</div><div class="big" id="connection">Prüfung …</div><div class="hint">Browser-Status</div></div>
-</div>
-<div class="panel"><h2>Schnellzugriff</h2><div class="actions"><button class="primary" data-open="mapview">Einsatzkarte öffnen</button><button data-open="weather">Wetter abrufen</button><button data-open="chat">Team-Chat öffnen</button></div><p class="hint">Testdaten und Funktionen sind nicht für reale Einsatzentscheidungen oder offizielle BOS-Kommunikation freigegeben.</p></div>
-<div class="panel"><h2>Neu in Version 0.3</h2><p>Freihand-Zeichnung auf der Karte, Wetterabfrage für Sankt Augustin oder einen gesuchten Ort, lokaler Chat-Demomodus und Einsatztagebuch.</p></div>
+<body><div id="app">
+<header><div class="brand"><b>RESCUE</b> OS <span style="font-size:10px;color:#a9bac5">3.1</span></div><div class="status"><i class="dot"></i><span id="headStatus">BEREIT</span></div></header>
+<main id="main">
+<section id="home" class="view active"><h1>Übersicht</h1><p class="muted">Mobiles Rescue-Cyberdeck · Testversion 3.1</p>
+<div class="grid"><div class="tile"><div class="muted">Testgebiet</div><div class="big">Sankt Augustin</div><div class="hint">OpenStreetMap</div></div><div class="tile"><div class="muted">Verbindung</div><div class="big" id="connection">Prüfung …</div><div class="hint">Browserstatus</div></div></div>
+<div class="panel"><h2>Schnellzugriff</h2><div class="actions"><button class="primary" data-open="mapview">Einsatzkarte öffnen</button><button data-open="weather">Wetter</button><button data-open="chat">Team-Chat</button></div><p class="hint">Prototyp für Tests. Nicht für reale Einsatzentscheidungen oder offizielle BOS-Kommunikation freigegeben.</p></div>
+<div class="panel"><h2>Version 3.1 – neues Bedienkonzept</h2><p>Die Inhalte nutzen jetzt mehr Bildschirmfläche. Das Hauptmenü sitzt unten in einem aufklappbaren Menü. Auf der Karte bleibt der Platz für die Lagekarte frei.</p></div>
 </section>
-<section id="mapview" class="view">
-<h1>Einsatzkarte</h1><p class="muted">Sankt Augustin · Markieren und direkt auf der Karte zeichnen</p>
-<div class="panel">
-<div class="actions"><button id="center" class="primary">Zentrieren</button><button id="gps">Mein Standort</button><button id="demoPin">Demo-Marker</button></div>
-<div class="actions"><button id="draw" class="selected">Zeichnen: AUS</button><label style="display:flex;align-items:center;gap:5px">Farbe <select id="drawColor" style="width:auto;margin:0;padding:7px"><option value="#e53935">Rot</option><option value="#2eae70">Grün</option><option value="#2589d8">Blau</option><option value="#f0bd32">Gelb</option></select></label><button id="undo">Rückgängig</button><button id="clearDraw">Alle Zeichnungen löschen</button></div>
-<div id="map"></div><p class="hint">Zum Zeichnen „Zeichnen: EIN“ aktivieren und mit Finger oder Maus über die Karte fahren. Zeichnungen werden lokal in diesem Browser gespeichert. Kartenhintergrund benötigt Internet.</p>
-<div class="hint" id="mapStatus">Karte wird beim Öffnen geladen.</div>
-</div></section>
-<section id="weather" class="view">
-<h1>Wetter</h1><p class="muted">Aktuelle Mess-/Modellwerte und Kurzvorhersage</p>
-<div class="panel"><label>Ort suchen<input id="weatherPlace" value="Sankt Augustin" placeholder="z. B. Sankt Augustin"></label><div class="actions"><button class="primary" id="getWeather">Wetter abrufen</button><button id="weatherHere">Kartenort verwenden</button></div><div id="weatherResult" class="hint">Wetterdaten werden bei Abruf über Open-Meteo geladen. Internet erforderlich.</div></div>
-<p class="hint">Quelle: Open-Meteo. Wettermodelldaten können von lokalen Messungen abweichen. Nicht als alleinige Grundlage für Gefahren- oder Einsatzentscheidungen verwenden.</p>
-</section>
-<section id="chat" class="view">
-<h1>Team-Chat</h1><p class="muted">Lokaler Demo-Chat auf diesem Gerät</p>
-<div class="panel"><div class="hint" style="margin-bottom:8px">Hinweis: Dieser Prototyp verbindet noch keine verschiedenen Geräte. Nachrichten werden nur lokal in diesem Browser gespeichert. Für echten Mehrgeräte-Chat wird später ein sicherer Server benötigt.</div><label>Dein Anzeigename<input id="chatName" value="Testnutzer" maxlength="30"></label><div id="chatlog"></div><textarea id="chatText" placeholder="Nachricht eingeben …" style="min-height:65px"></textarea><button class="primary" id="sendChat">Nachricht senden</button><button id="clearChat">Lokalen Chat leeren</button></div>
-</section>
-<section id="journal" class="view">
-<h1>Einsatztagebuch</h1><div class="panel"><label>Eintrag<textarea id="journalText" placeholder="Meldung, Beobachtung oder Maßnahme …"></textarea></label><button class="primary" id="saveJournal">Eintrag speichern</button><div id="journalEntries" class="hint" style="margin-top:12px">Noch keine Einträge.</div></div>
-</section>
-<section id="sketchview" class="view">
-<h1>Freie Lageskizze</h1><div class="panel"><canvas id="sketch"></canvas><div class="actions"><button id="clearSketch">Skizze löschen</button></div><p class="hint">Unabhängige Zeichenfläche für schnelle Notizen.</p></div>
-</section>
-<section id="network" class="view"><h1>Netzwerkstatus</h1><div class="panel"><p id="onlineStatus">Wird geprüft …</p><p class="hint">Internet- und lokales WLAN-Szenario sind hier nur als Konzept vorgesehen. Ein echter Offline-Mehrgeräte-Chat benötigt einen lokalen Host, z. B. den Raspberry Pi als Server. Diese Demo konfiguriert keine Netzwerkschnittstellen.</p></div></section>
-</main><footer>RESCUE OS 0.3 · Prototyp · Keine BOS-Zulassung · Keine offizielle Einsatzkommunikation</footer>
+<section id="mapview" class="view mapview"><div id="map"></div><div class="map-overlay"><div class="map-chip"><b>ST. AUGUSTIN</b><br><span id="mapCoords">Einsatzkarte · OSM</span></div><div class="map-chip">GPS <b id="gpsState">—</b></div></div><div class="map-tools"><button id="center">⌖</button><button id="gps">◎</button><button id="draw">✎</button></div></section>
+<section id="weather" class="view"><h1>Wetter</h1><p class="muted">Aktuelle Wettermodellwerte</p><div class="panel"><label>Ort suchen<input id="weatherPlace" value="Sankt Augustin" placeholder="Ort eingeben"></label><div class="actions"><button class="primary" id="getWeather">Wetter abrufen</button><button id="weatherHere">Sankt Augustin</button></div><div id="weatherResult" class="hint">Internetverbindung erforderlich.</div></div><p class="hint">Quelle: Open-Meteo. Modellwerte können von lokalen Messungen abweichen; nicht als alleinige Grundlage für Einsatzentscheidungen nutzen.</p></section>
+<section id="chat" class="view"><h1>Team-Chat</h1><div class="panel"><p class="hint">Lokaler Demo-Chat auf diesem Gerät. Noch keine Verbindung zu anderen Nutzern; dafür wird ein sicherer Server benötigt.</p><label>Anzeigename<input id="chatName" value="Testnutzer" maxlength="30"></label><div id="chatlog"></div><textarea id="chatText" placeholder="Nachricht eingeben …" style="min-height:60px"></textarea><button class="primary" id="sendChat">Senden</button> <button id="clearChat">Chat leeren</button></div></section>
+<section id="journal" class="view"><h1>Einsatztagebuch</h1><div class="panel"><label>Eintrag<textarea id="journalText" placeholder="Meldung, Beobachtung oder Maßnahme …"></textarea></label><button class="primary" id="saveJournal">Eintrag speichern</button><div id="journalEntries" class="hint"></div></div></section>
+<section id="sketchview" class="view"><h1>Lageskizze</h1><div class="panel"><canvas id="sketch"></canvas><div class="actions"><button id="clearSketch">Skizze löschen</button></div></div></section>
+<section id="network" class="view"><h1>Netzwerkstatus</h1><div class="panel"><p id="onlineStatus"></p><p class="hint">Die Anzeige zeigt nur den Browser-Online-Status. Kein Router- oder BOS-Netz wird hier konfiguriert.</p></div></section>
+</main>
+<div class="bottom-dock"><button class="menu-button" id="menuOpen" aria-label="Menü öffnen">☰</button></div>
+<div class="sheet-backdrop" id="backdrop"><div class="sheet"><div class="grab"></div><div class="sheet-head"><b>RESCUE OS · MENÜ</b><button id="menuClose">Schließen ✕</button></div><div class="menu-grid">
+<button class="menu-item" data-page="home"><span class="ico">⌂</span><span>Übersicht</span></button>
+<button class="menu-item" data-page="mapview"><span class="ico">▦</span><span>Einsatzkarte</span></button>
+<button class="menu-item" data-page="weather"><span class="ico">☁</span><span>Wetter</span></button>
+<button class="menu-item" data-page="chat"><span class="ico">▤</span><span>Team-Chat</span></button>
+<button class="menu-item" data-page="journal"><span class="ico">☷</span><span>Tagebuch</span></button>
+<button class="menu-item" data-page="sketchview"><span class="ico">✎</span><span>Lageskizze</span></button>
+<button class="menu-item" data-page="network"><span class="ico">⌘</span><span>Netzwerk</span></button>
+<button class="menu-item" data-page="home"><span class="ico">⚙</span><span>Einstellungen</span></button>
+</div></div></div>
+<footer>RESCUE OS 3.1 · PROTOTYP · NICHT BOS-ZUGELASSEN</footer></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const pages=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('nav button')];let map=null,mapReady=false,drawing=false,activeLine=null,drawings=[],demoMarker=null;
-function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(t=>t.classList.toggle('active',t.dataset.page===id));if(id==='mapview'){if(!mapReady)initMap();setTimeout(()=>map.invalidateSize(),120)}if(id==='chat')renderChat()}
-tabs.forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open));
-const center=[50.7753,7.1861],drawKey='rescue03_map_drawings';
-function initMap(){
- map=L.map('map').setView(center,13);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap-Mitwirkende'}).addTo(map);
- L.marker(center).addTo(map).bindPopup('Sankt Augustin – RESCUE OS Testgebiet');
- restoreDrawings();
- map.on('mousedown',startDraw);map.on('mousemove',moveDraw);map.on('mouseup',endDraw);map.on('touchstart',startDraw);map.on('touchmove',moveDraw);map.on('touchend',endDraw);
- mapReady=true;document.getElementById('mapStatus').textContent='Karte bereit · Zeichnungen werden lokal gespeichert';
-}
-function eventLatLng(e){return e.latlng||null}
-function startDraw(e){if(!drawing||!e.latlng)return;map.dragging.disable();activeLine=L.polyline([e.latlng],{color:document.getElementById('drawColor').value,weight:4,opacity:.9}).addTo(map)}
-function moveDraw(e){if(!activeLine||!e.latlng)return;activeLine.addLatLng(e.latlng)}
-function endDraw(){if(!activeLine)return;drawings.push(activeLine);activeLine=null;map.dragging.enable();saveDrawings()}
-function saveDrawings(){try{localStorage.setItem(drawKey,JSON.stringify(drawings.map(x=>x.toGeoJSON())))}catch(e){}}
-function restoreDrawings(){try{let arr=JSON.parse(localStorage.getItem(drawKey)||'[]');arr.forEach(g=>{let l=L.geoJSON(g,{style:()=>({color:'#e53935',weight:4,opacity:.9})}).addTo(map);l.eachLayer(x=>drawings.push(x))})}catch(e){}}
-document.getElementById('draw').onclick=()=>{drawing=!drawing;let b=document.getElementById('draw');b.textContent='Zeichnen: '+(drawing?'EIN':'AUS');b.classList.toggle('selected',drawing);if(drawing)map.dragging.disable();else map.dragging.enable()};
-document.getElementById('undo').onclick=()=>{let x=drawings.pop();if(x)map.removeLayer(x);saveDrawings()};
-document.getElementById('clearDraw').onclick=()=>{drawings.forEach(x=>map.removeLayer(x));drawings=[];if(activeLine){map.removeLayer(activeLine);activeLine=null}localStorage.removeItem(drawKey);map.dragging.enable()};
+const pages=[...document.querySelectorAll('.view')],backdrop=document.getElementById('backdrop');let map=null,mapReady=false,drawing=false,activeLine=null,drawings=[],demoMarker=null;
+function openMenu(){backdrop.classList.add('open')}function closeMenu(){backdrop.classList.remove('open')}
+document.getElementById('menuOpen').onclick=openMenu;document.getElementById('menuClose').onclick=closeMenu;backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeMenu()});
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));closeMenu();if(id==='mapview'){if(!mapReady)initMap();setTimeout(()=>map.invalidateSize(),150)}if(id==='chat')renderChat();if(id==='journal')renderJournal()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open));
+const center=[50.7753,7.1861],drawKey='rescue31_draw';
+function initMap(){if(!window.L){document.getElementById('mapCoords').textContent='Karte benötigt Internet';return}map=L.map('map',{zoomControl:false}).setView(center,13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap-Mitwirkende'}).addTo(map);L.marker(center).addTo(map).bindPopup('Sankt Augustin – Testgebiet');map.on('mousedown',startDraw);map.on('mousemove',moveDraw);map.on('mouseup',endDraw);map.on('touchstart',startDraw);map.on('touchmove',moveDraw);map.on('touchend',endDraw);restoreDrawings();mapReady=true}
+function startDraw(e){if(!drawing||!e.latlng)return;map.dragging.disable();activeLine=L.polyline([e.latlng],{color:'#e53935',weight:4}).addTo(map)}function moveDraw(e){if(activeLine&&e.latlng)activeLine.addLatLng(e.latlng)}function endDraw(){if(activeLine){drawings.push(activeLine);activeLine=null;map.dragging.enable();try{localStorage.setItem(drawKey,JSON.stringify(drawings.map(x=>x.toGeoJSON())))}catch(e){}}}
+function restoreDrawings(){try{JSON.parse(localStorage.getItem(drawKey)||'[]').forEach(g=>{let l=L.geoJSON(g,{style:()=>({color:'#e53935',weight:4})}).addTo(map);l.eachLayer(x=>drawings.push(x))})}catch(e){}}
+document.getElementById('draw').onclick=()=>{drawing=!drawing;document.getElementById('draw').textContent=drawing?'✎ EIN':'✎';if(drawing)map.dragging.disable();else map.dragging.enable()};
 document.getElementById('center').onclick=()=>map.setView(center,13);
-document.getElementById('demoPin').onclick=()=>{if(demoMarker)map.removeLayer(demoMarker);demoMarker=L.marker([50.7788,7.1748]).addTo(map).bindPopup('Demo-Marker – frei gewählt, kein echter Einsatz').openPopup();map.setView([50.7788,7.1748],15)};
-document.getElementById('gps').onclick=()=>{if(!navigator.geolocation){alert('Standortfunktion nicht verfügbar');return}navigator.geolocation.getCurrentPosition(p=>{let ll=[p.coords.latitude,p.coords.longitude];L.circleMarker(ll,{radius:8,color:'#2589d8'}).addTo(map).bindPopup('Gerätestandort').openPopup();map.setView(ll,15)},()=>alert('Standortzugriff nicht erlaubt oder nicht verfügbar'))};
-async function weatherFor(place){
- const out=document.getElementById('weatherResult');out.textContent='Suche Ort und Wetterdaten …';
- try{
-  const geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=1&language=de&format=json');
-  if(!geo.ok)throw Error('Ortssuche fehlgeschlagen');const gj=await geo.json();if(!gj.results||!gj.results.length)throw Error('Ort nicht gefunden');
-  const p=gj.results[0],url=`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,precipitation_probability,cloud_cover,wind_speed_10m&forecast_days=1&timezone=auto`;
-  const r=await fetch(url);if(!r.ok)throw Error('Wetterdienst nicht erreichbar');const d=await r.json(),c=d.current;
-  const dir=n=>{let a=['N','NO','O','SO','S','SW','W','NW'];return a[Math.round(n/45)%8]};
-  const codes={0:'Klar',1:'Überwiegend klar',2:'Teilweise bewölkt',3:'Bedeckt',45:'Nebel',48:'Nebel mit Reif',51:'Leichter Nieselregen',53:'Nieselregen',55:'Starker Nieselregen',61:'Leichter Regen',63:'Regen',65:'Starker Regen',71:'Leichter Schneefall',73:'Schneefall',75:'Starker Schneefall',80:'Regenschauer',81:'Regenschauer',82:'Starke Regenschauer',95:'Gewitter',96:'Gewitter mit Hagel',99:'Starkes Gewitter'};
-  const cells=[['Temperatur',c.temperature_2m+' °C'],['Gefühlt',c.apparent_temperature+' °C'],['Wind',c.wind_speed_10m+' km/h'],['Windrichtung',dir(c.wind_direction_10m)+' ('+c.wind_direction_10m+'°)'],['Böen',c.wind_gusts_10m+' km/h'],['Wolken',c.cloud_cover+' %'],['Luftfeuchte',c.relative_humidity_2m+' %'],['Niederschlag',c.precipitation+' mm']];
-  out.innerHTML='<h2>'+p.name+(p.admin1?', '+p.admin1:'')+'</h2><p>'+ (codes[c.weather_code]||'Wetterlage')+' · Stand '+c.time.replace('T',' ')+'</p><div class="weathergrid">'+cells.map(x=>'<div class="tile"><div class="muted">'+x[0]+'</div><div class="big">'+x[1]+'</div></div>').join('')+'</div><p class="hint">Daten: Open-Meteo · Modellwerte, lokale Abweichungen möglich.</p>';
- }catch(e){out.textContent='Wetter konnte nicht geladen werden: '+e.message+'. Bitte Internetverbindung prüfen.'}
-}
-document.getElementById('getWeather').onclick=()=>weatherFor(document.getElementById('weatherPlace').value.trim()||'Sankt Augustin');
-document.getElementById('weatherHere').onclick=()=>{document.getElementById('weatherPlace').value='Sankt Augustin';weatherFor('Sankt Augustin')};
-const chatKey='rescue03_chat';function chats(){try{return JSON.parse(localStorage.getItem(chatKey)||'[]')}catch(e){return []}}
-function renderChat(){let el=document.getElementById('chatlog');el.innerHTML='';chats().forEach(m=>{let d=document.createElement('div');d.className='msg';let s=document.createElement('small');s.textContent=m.name+' · '+m.time;let t=document.createElement('div');t.textContent=m.text;d.append(s,t);el.append(d)});el.scrollTop=el.scrollHeight}
-document.getElementById('sendChat').onclick=()=>{let text=document.getElementById('chatText').value.trim();if(!text)return;let arr=chats();arr.push({name:document.getElementById('chatName').value.trim()||'Testnutzer',text,time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})});localStorage.setItem(chatKey,JSON.stringify(arr));document.getElementById('chatText').value='';renderChat()};
-document.getElementById('clearChat').onclick=()=>{localStorage.removeItem(chatKey);renderChat()};
-const journalKey='rescue03_journal';function renderJournal(){let a=JSON.parse(localStorage.getItem(journalKey)||'[]'),el=document.getElementById('journalEntries');el.innerHTML='';if(!a.length){el.textContent='Noch keine Einträge.';return}a.slice().reverse().forEach(x=>{let p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=x.time+' – '+x.text;el.append(p)})}
-document.getElementById('saveJournal').onclick=()=>{let t=document.getElementById('journalText').value.trim();if(!t)return;let a=JSON.parse(localStorage.getItem(journalKey)||'[]');a.push({text:t,time:new Date().toLocaleString('de-DE')});localStorage.setItem(journalKey,JSON.stringify(a));document.getElementById('journalText').value='';renderJournal()};renderJournal();
-const canvas=document.getElementById('sketch'),ctx=canvas.getContext('2d');function sizeCanvas(){let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=230*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#172630'}sizeCanvas();let pen=false;function xy(e){let r=canvas.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}canvas.onpointerdown=e=>{pen=true;canvas.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...xy(e))};canvas.onpointermove=e=>{if(pen){ctx.lineTo(...xy(e));ctx.stroke()}};['pointerup','pointercancel'].forEach(x=>canvas.addEventListener(x,()=>pen=false));document.getElementById('clearSketch').onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);
-function net(){let s=navigator.onLine?'Internet verfügbar':'Offline';document.getElementById('connection').textContent=s;document.getElementById('onlineStatus').textContent=s+' · '+(navigator.onLine?'Online':'Offline')}net();window.addEventListener('online',net);window.addEventListener('offline',net);
+document.getElementById('gps').onclick=()=>{if(!navigator.geolocation)return alert('GPS nicht verfügbar');navigator.geolocation.getCurrentPosition(p=>{let ll=[p.coords.latitude,p.coords.longitude];L.circleMarker(ll,{radius:8,color:'#2589d8'}).addTo(map).bindPopup('Gerätestandort').openPopup();map.setView(ll,15);document.getElementById('gpsState').textContent='AKTIV'},()=>alert('Standortzugriff nicht erlaubt'))};
+async function weatherFor(place){let out=document.getElementById('weatherResult');out.textContent='Wetterdaten werden geladen …';try{let g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=1&language=de&format=json');let gj=await g.json();if(!gj.results?.length)throw Error('Ort nicht gefunden');let p=gj.results[0];let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto`);let d=await r.json(),c=d.current,dirs=['N','NO','O','SO','S','SW','W','NW'];let dir=dirs[Math.round(c.wind_direction_10m/45)%8];let cells=[['Temperatur',c.temperature_2m+' °C'],['Gefühlt',c.apparent_temperature+' °C'],['Wind',c.wind_speed_10m+' km/h'],['Windrichtung',dir+' ('+c.wind_direction_10m+'°)'],['Böen',c.wind_gusts_10m+' km/h'],['Wolken',c.cloud_cover+' %'],['Luftfeuchte',c.relative_humidity_2m+' %'],['Regen',c.precipitation+' mm']];out.innerHTML='<h2>'+p.name+'</h2><div class="weathergrid">'+cells.map(x=>'<div class="tile"><div class="muted">'+x[0]+'</div><div class="big">'+x[1]+'</div></div>').join('')+'</div><p class="hint">Open-Meteo · '+c.time.replace('T',' ')+'</p>'}catch(e){out.textContent='Wetter konnte nicht geladen werden: '+e.message}}
+document.getElementById('getWeather').onclick=()=>weatherFor(document.getElementById('weatherPlace').value.trim()||'Sankt Augustin');document.getElementById('weatherHere').onclick=()=>weatherFor('Sankt Augustin');
+const ck='rescue31_chat';function chats(){try{return JSON.parse(localStorage.getItem(ck)||'[]')}catch(e){return []}}function renderChat(){let el=document.getElementById('chatlog');el.innerHTML='';chats().forEach(m=>{let d=document.createElement('div');d.className='msg';let s=document.createElement('small');s.textContent=m.name+' · '+m.time;let t=document.createElement('div');t.textContent=m.text;d.append(s,t);el.append(d)});el.scrollTop=el.scrollHeight}
+document.getElementById('sendChat').onclick=()=>{let t=document.getElementById('chatText').value.trim();if(!t)return;let a=chats();a.push({name:document.getElementById('chatName').value||'Testnutzer',text:t,time:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})});localStorage.setItem(ck,JSON.stringify(a));document.getElementById('chatText').value='';renderChat()};document.getElementById('clearChat').onclick=()=>{localStorage.removeItem(ck);renderChat()};
+const jk='rescue31_journal';function renderJournal(){let a=JSON.parse(localStorage.getItem(jk)||'[]'),el=document.getElementById('journalEntries');el.innerHTML='';if(!a.length){el.textContent='Noch keine Einträge.';return}a.slice().reverse().forEach(x=>{let p=document.createElement('p');p.textContent=x.time+' – '+x.text;el.append(p)})}
+document.getElementById('saveJournal').onclick=()=>{let t=document.getElementById('journalText').value.trim();if(!t)return;let a=JSON.parse(localStorage.getItem(jk)||'[]');a.push({text:t,time:new Date().toLocaleString('de-DE')});localStorage.setItem(jk,JSON.stringify(a));document.getElementById('journalText').value='';renderJournal()};renderJournal();
+let canvas=document.getElementById('sketch'),ctx=canvas.getContext('2d');function sizeCanvas(){let r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=230*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#172630'}sizeCanvas();let pen=false;function xy(e){let r=canvas.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}canvas.onpointerdown=e=>{pen=true;canvas.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...xy(e))};canvas.onpointermove=e=>{if(pen){ctx.lineTo(...xy(e));ctx.stroke()}};['pointerup','pointercancel'].forEach(x=>canvas.addEventListener(x,()=>pen=false));document.getElementById('clearSketch').onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);
+function net(){let s=navigator.onLine?'ONLINE':'OFFLINE';document.getElementById('connection').textContent=s;document.getElementById('onlineStatus').textContent='Internet: '+s;document.getElementById('headStatus').textContent=s}net();window.addEventListener('online',net);window.addEventListener('offline',net);
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
